@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>GOLD Project Management &mdash; Fractional Delivery Leadership</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Cabin:wght@400;500;600;700&family=Geist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset ─────────────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      font-family: 'Cabin', sans-serif;
+      background: #0E121A;
+      color: #C8CDD8;
+      line-height: 1.6;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Tokens ────────────────────────────────────────── */
+    :root {
+      --gold: #DCA80E;
+      --gold-bright: #F6BA08;
+      --gold-dark: #825F06;
+      --gold-muted: #CE9607;
+      --bg-base: #0E121A;
+      --bg-recessed: #131720;
+      --bg-card: #161B27;
+      --bg-elevated: #1A2030;
+      --bg-muted: #222A39;
+      --bg-accent: #262E3F;
+      --text-primary: #FFFFFF;
+      --text-body: #D8DBE2;
+      --text-muted: #8B919C;
+      --text-subtle: #444D5C;
+      --gold-glow-sm: 0 0 20px rgba(220,168,14,0.2);
+      --gold-glow-md: 0 0 32px rgba(220,168,14,0.3);
+      --gold-glow-lg: 0 0 48px rgba(220,168,14,0.4), 0 0 96px rgba(220,168,14,0.15);
+      --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* ── Layout ────────────────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+    .container-narrow { max-width: 900px; margin: 0 auto; padding: 0 32px; }
+
+    /* ── Global Noise Grain ────────────────────────────── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    /* ── Navigation ────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(14,18,26,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(220,168,14,0.08);
+      transition: background 0.3s;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo { display: flex; align-items: center; }
+    .nav-logo svg { height: 28px; width: auto; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: color 0.2s;
+      letter-spacing: 0.01em;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-cta {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 10px 22px;
+      background: var(--gold);
+      color: var(--bg-base);
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s var(--ease-out);
+    }
+    .nav-cta::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+      transition: left 0.5s ease;
+    }
+    .nav-cta:hover::before { left: 100%; }
+    .nav-cta:hover {
+      background: var(--gold-bright);
+      box-shadow: var(--gold-glow-sm);
+    }
+
+    /* ── Hero ──────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 120px 32px 80px;
+    }
+    .hero-waves {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg-base);
+    }
+    .hero-waves svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-waves .pointer-dot {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0.4rem;
+      height: 0.4rem;
+      background: var(--gold);
+      border-radius: 50%;
+      transform: translate3d(calc(var(--wx, -10px) - 50%), calc(var(--wy, 50%) - 50%), 0);
+      will-change: transform;
+      opacity: 0.6;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 40%, rgba(14,18,26,0.15) 0%, rgba(14,18,26,0.5) 60%, rgba(14,18,26,0.85) 100%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 860px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(220,168,14,0.25);
+      padding: 8px 18px;
+      border-radius: 9999px;
+      margin-bottom: 32px;
+      animation: fadeInUp 0.8s var(--ease-out) both;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      position: relative;
+    }
+    .hero-badge .dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: rgba(220,168,14,0.3);
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+    .hero-headline {
+      font-family: 'Geist', sans-serif;
+      font-weight: 800;
+      font-size: clamp(40px, 6vw, 72px);
+      color: var(--text-primary);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      animation: fadeInUp 0.8s var(--ease-out) 0.1s both;
+    }
+    .hero-headline .gold { color: var(--gold); }
+    .hero-sub {
+      font-family: 'Cabin', sans-serif;
+      font-weight: 400;
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+      animation: fadeInUp 0.8s var(--ease-out) 0.2s both;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s var(--ease-out) 0.3s both;
+    }
+
+    /* ── Buttons ───────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 16px 32px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--bg-base);
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+      transition: left 0.5s ease;
+    }
+    .btn-primary:hover::before { left: 100%; }
+    .btn-primary:hover {
+      background: var(--gold-bright);
+      box-shadow: var(--gold-glow-md);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid rgba(220,168,14,0.3);
+      color: var(--gold);
+    }
+    .btn-secondary::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.4s var(--ease-out);
+    }
+    .btn-secondary:hover::after { width: 100%; }
+    .btn-secondary:hover {
+      background: rgba(220,168,14,0.06);
+      border-color: rgba(220,168,14,0.5);
+    }
+    .btn-ghost {
+      background: transparent;
+      border: none;
+      color: var(--gold);
+      padding: 16px 0;
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 500;
+      font-size: 15px;
+    }
+    .btn-ghost::after {
+      content: '';
+      position: absolute;
+      bottom: 12px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    .btn-ghost:hover::after { width: 100%; }
+
+    .btn-glow {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-muted) 100%);
+      color: var(--bg-base);
+      box-shadow: var(--gold-glow-sm);
+      animation: ambientGlow 3s ease-in-out infinite;
+    }
+    .btn-glow:hover {
+      animation: none;
+      box-shadow: var(--gold-glow-lg);
+      transform: translateY(-2px);
+    }
+
+    /* ── Logo Cloud ────────────────────────────────────── */
+    .logo-cloud {
+      padding: 48px 0;
+      border-top: 1px solid rgba(220,168,14,0.06);
+      border-bottom: 1px solid rgba(220,168,14,0.06);
+      overflow: hidden;
+      position: relative;
+    }
+    .logo-cloud::before,
+    .logo-cloud::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 120px;
+      z-index: 2;
+    }
+    .logo-cloud::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--bg-base), transparent);
+    }
+    .logo-cloud::after {
+      right: 0;
+      background: linear-gradient(-90deg, var(--bg-base), transparent);
+    }
+    .logo-cloud-label {
+      text-align: center;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      margin-bottom: 24px;
+    }
+    .logo-track {
+      display: flex;
+      gap: 64px;
+      animation: marquee 40s linear infinite;
+      width: max-content;
+    }
+    .logo-track img {
+      height: 108px;
+      width: auto;
+      opacity: 0.5;
+      transition: opacity 0.3s;
+    }
+    .logo-track img:hover { opacity: 0.85; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── Section Shared ────────────────────────────────── */
+    .section-eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .section-heading {
+      font-family: 'Geist', sans-serif;
+      font-weight: 800;
+      font-size: clamp(32px, 4vw, 48px);
+      color: var(--text-primary);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .section-lead {
+      font-family: 'Cabin', sans-serif;
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ── Pain Points ──────────────────────────────────── */
+    .pain {
+      padding: 120px 0;
+      position: relative;
+    }
+    .pain-header {
+      margin-bottom: 64px;
+    }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .pain-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(220,168,14,0.06);
+      border-radius: 8px;
+      padding: 32px;
+      transition: all 0.3s var(--ease-out);
+      position: relative;
+    }
+    .pain-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 24px; right: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(220,168,14,0.2), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .pain-card:hover {
+      border-color: rgba(220,168,14,0.15);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .pain-card:hover::before { opacity: 1; }
+    .pain-number {
+      font-family: 'Geist', sans-serif;
+      font-weight: 800;
+      font-size: 48px;
+      color: rgba(220,168,14,0.1);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .pain-title {
+      font-family: 'Geist', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+    .pain-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── Metrics ──────────────────────────────────────── */
+    .metrics {
+      padding: 96px 0;
+      background: var(--bg-card);
+      position: relative;
+    }
+    .metrics::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(220,168,14,0.04) 0%, transparent 60%);
+    }
+    .metrics-inner {
+      position: relative;
+      z-index: 1;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-top: 64px;
+    }
+    .metric {
+      text-align: center;
+      position: relative;
+    }
+    .metric::before {
+      content: '';
+      position: absolute;
+      top: 10%; right: 0; bottom: 10%;
+      width: 1px;
+      background: rgba(220,168,14,0.1);
+    }
+    .metric:last-child::before { display: none; }
+    .metric-value {
+      font-family: 'Geist', sans-serif;
+      font-weight: 900;
+      font-size: 56px;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    .metric-label {
+      font-family: 'Cabin', sans-serif;
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--text-body);
+      margin-bottom: 6px;
+    }
+    .metric-source {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 11px;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Methodology ──────────────────────────────────── */
+    .method {
+      padding: 120px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Floating decorative shapes */
+    .method-shape {
+      position: absolute;
+      border: 1px solid rgba(220,168,14,0.08);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+    .method-shape-1 {
+      width: 180px; height: 180px;
+      top: 10%; left: -3%;
+      transform: rotate(15deg);
+      animation: floatShape1 22s ease-in-out infinite;
+    }
+    .method-shape-2 {
+      width: 100px; height: 100px;
+      top: 30%; right: 5%;
+      border-radius: 50%;
+      background: rgba(220,168,14,0.03);
+      animation: floatShape2 28s ease-in-out infinite;
+    }
+    .method-shape-3 {
+      width: 220px; height: 220px;
+      bottom: 5%; right: -5%;
+      border-radius: 50%;
+      animation: floatShape3 20s ease-in-out infinite;
+    }
+    .method-header {
+      text-align: center;
+      margin-bottom: 72px;
+      position: relative;
+      z-index: 1;
+    }
+    .method-header .section-lead {
+      margin: 0 auto;
+    }
+    .method-phases {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      position: relative;
+      z-index: 1;
+    }
+    .method-phase {
+      background: var(--bg-card);
+      padding: 40px 28px;
+      position: relative;
+      transition: all 0.3s var(--ease-out);
+    }
+    .method-phase:first-child { border-radius: 12px 0 0 12px; }
+    .method-phase:last-child { border-radius: 0 12px 12px 0; }
+    .method-phase:hover {
+      background: var(--bg-elevated);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+      z-index: 2;
+    }
+    .method-phase:last-child:hover {
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3), inset 0 0 0 1px rgba(220,168,14,0.2);
+    }
+    .phase-number {
+      font-family: 'Geist', sans-serif;
+      font-weight: 900;
+      font-size: 64px;
+      color: rgba(220,168,14,0.08);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .method-phase:last-child .phase-number { color: rgba(220,168,14,0.15); }
+    .phase-name {
+      font-family: 'Geist', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .method-phase:last-child .phase-name { color: var(--gold); }
+    .phase-price {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .phase-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .phase-duration {
+      display: inline-block;
+      margin-top: 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      border: 1px solid rgba(220,168,14,0.1);
+      padding: 4px 12px;
+      border-radius: 9999px;
+    }
+    /* Progress bar under phases */
+    .method-progress {
+      height: 2px;
+      background: var(--bg-muted);
+      border-radius: 1px;
+      margin-top: 32px;
+      position: relative;
+      z-index: 1;
+    }
+    .method-progress-fill {
+      height: 100%;
+      width: 75%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-bright));
+      border-radius: 1px;
+      position: relative;
+    }
+    .method-progress-fill::after {
+      content: '';
+      position: absolute;
+      right: 0; top: -3px;
+      width: 8px; height: 8px;
+      background: var(--gold-bright);
+      border-radius: 50%;
+      box-shadow: var(--gold-glow-sm);
+    }
+
+    /* ── Testimonial ──────────────────────────────────── */
+    .testimonial {
+      padding: 120px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonial-bg {
+      position: absolute;
+      inset: -10%;
+      animation: kenBurns 40s ease-in-out infinite alternate-reverse;
+    }
+    .testimonial-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .testimonial-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(14,18,26,0.6) 0%, rgba(14,18,26,0.95) 70%);
+    }
+    .testimonial-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .testimonial-mark {
+      font-family: 'Geist', sans-serif;
+      font-weight: 900;
+      font-size: 80px;
+      color: rgba(220,168,14,0.15);
+      line-height: 1;
+      margin-bottom: -20px;
+    }
+    .testimonial-text {
+      font-family: 'Cabin', sans-serif;
+      font-style: italic;
+      font-size: 26px;
+      color: var(--text-primary);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    .testimonial-attr {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .testimonial-attr strong { color: var(--text-body); }
+
+    /* ── CTA Banner ───────────────────────────────────── */
+    .cta-banner {
+      padding: 120px 0;
+      text-align: center;
+      position: relative;
+      background: var(--bg-card);
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(220,168,14,0.2), transparent);
+    }
+    .cta-banner::after {
+      content: '';
+      position: absolute;
+      bottom: 50%; left: 50%;
+      transform: translate(-50%, 50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(220,168,14,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-headline {
+      font-family: 'Geist', sans-serif;
+      font-weight: 800;
+      font-size: clamp(36px, 5vw, 56px);
+      color: var(--text-primary);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-headline .gold { color: var(--gold); }
+    .cta-sub {
+      font-family: 'Cabin', sans-serif;
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Footer ────────────────────────────────────────── */
+    footer {
+      padding: 64px 0 32px;
+      border-top: 1px solid rgba(220,168,14,0.08);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand svg { height: 24px; width: auto; margin-bottom: 16px; }
+    .footer-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 280px;
+    }
+    .footer-col-title {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      border-top: 1px solid rgba(220,168,14,0.06);
+    }
+    .footer-copy {
+      font-size: 13px;
+      color: var(--text-subtle);
+    }
+    .footer-legal {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-legal a {
+      font-size: 13px;
+      color: var(--text-subtle);
+      transition: color 0.2s;
+    }
+    .footer-legal a:hover { color: var(--text-muted); }
+
+
+    /* ── Scroll Reveal ─────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Keyframes ─────────────────────────────────────── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.12) translate(-1.5%, -1%); }
+    }
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(2); opacity: 0; }
+    }
+    @keyframes ambientGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(220,168,14,0.2), 0 4px 12px rgba(0,0,0,0.3); }
+      50% { box-shadow: 0 0 36px rgba(220,168,14,0.35), 0 4px 16px rgba(0,0,0,0.2); }
+    }
+    @keyframes floatShape1 {
+      0%, 100% { transform: rotate(15deg) translateY(0) translateX(0); }
+      33% { transform: rotate(20deg) translateY(-25px) translateX(12px); }
+      66% { transform: rotate(10deg) translateY(12px) translateX(-10px); }
+    }
+    @keyframes floatShape2 {
+      0%, 100% { transform: scale(1) translateY(0); opacity: 0.6; }
+      50% { transform: scale(1.2) translateY(-35px); opacity: 1; }
+    }
+    @keyframes floatShape3 {
+      0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+      50% { transform: translateY(-20px) translateX(18px) rotate(8deg); }
+    }
+
+    /* ── Responsive ────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .method-phases { grid-template-columns: repeat(2, 1fr); }
+      .method-phase:first-child { border-radius: 12px 0 0 0; }
+      .method-phase:nth-child(2) { border-radius: 0 12px 0 0; }
+      .method-phase:nth-child(3) { border-radius: 0 0 0 12px; }
+      .method-phase:last-child { border-radius: 0 0 12px 0; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero { min-height: auto; padding: 140px 20px 80px; }
+      .hero-headline { font-size: 36px; }
+      .pain-grid { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .metric::before { display: none; }
+      .method-phases { grid-template-columns: 1fr; }
+      .method-phase { border-radius: 0 !important; }
+      .method-phase:first-child { border-radius: 12px 12px 0 0 !important; }
+      .method-phase:last-child { border-radius: 0 0 12px 12px !important; }
+      .testimonial-text { font-size: 20px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════
+     NAVIGATION
+     ════════════════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2225.951 977.176">
+        <g>
+          <path d="M378.497,771.088c3.323-.831,3.801-1.971,4.119-7.755,1.233-22.425,1.098-25.462,1.366-47.493,1.017-83.691,1.414-139.391,2.605-223.079.177-12.461-8.711-12.061-15.515-12.861-9.573-1.126-8.105-1.523-22.535-3.379-22.037-2.835-39.418-8.428-39.1-58.085.159-24.706-.304-54.789,2.311-79.451,1.812-17.087,14.115-26.353,31.469-29.737,33.476-6.527,56.393-6.527,115.691-6.527,27.03,0,55.383.209,75.471,4.363,6.776,1.401,15.222,10.411,15.618,18.587,5.837,124.183,10.435,255.298.664,379.581-4.397,55.934-4.925,112.17-7.359,168.263-.259,5.978-1.351,11.943-2.361,17.863-7.276,42.643-38.043,72.337-81.42,77.122-42.791,4.72-84.855,2.443-126.457-11.206-47-15.42-92.509-32.766-132.226-63.365-63.162-48.662-113.825-108.069-147.252-179.965C9.195,618.481-8.372,517.233,3.724,412.109c12.381-107.594,57.116-201.724,130.761-280.018,51.74-55.006,119.061-79.336,193.074-102.872,33.367-10.611,51.387-8.359,82.922-15.116,14.061-3.013,36.496-.568,50.982.407,15.689,1.056,23.382,11.652,24.027,26.064.714,15.939-.359,32.016-1.546,47.966-1.299,17.462-4.314,34.808-5.332,52.277-1.579,27.106-12.643,50.795-39.933,54.255-84.935,10.77-149.598,17.32-202.017,82.571-17.728,22.068-36.745,57.082-43.503,84.112-12.391,49.564-5.48,130.02,6.337,179.428,17.537,73.321,42.112,130.146,94.604,185.829,22.819,24.206,45.438,35.101,76.222,42.985.44.113,6.674,1.467,8.176,1.092Z" fill="#DCA80E"/>
+          <path d="M935.142,748.282c-77.314-3.888-149.672-24.072-214.246-69.825-49.583-35.131-77.456-87.42-98.662-141.894-49.876-128.12-29.415-253.795,23.209-375.893,19.717-45.747,56.137-77.547,96.018-104.926C804.444,12.507,874.855-4.023,949.374.814c41.422,2.689,82.082,14.156,118.21,36.554,46.91,29.083,91.303,60.664,126.931,105.337,51.97,65.162,73.155,139.297,67.375,231.666-7.735,105.85-27.014,173.354-78.837,247.773-47.774,68.604-78.837,99.109-204.688,121.991-13.967,2.949-28.553,2.821-43.224,4.148ZM1084.271,370.924c0-4.612.591-9.318-.094-13.82-5.144-33.818-8.469-91.01-54.429-129.429-55.968-46.785-100.956-59.104-186.559-21.266-30.494,13.479-64.259,46.785-74.222,77.172-25.943,79.132-17.625,150.589,34.837,214.17,35.32,42.805,94.463,72.431,152.403,56.494,34.193-9.405,66.678-23.884,86.858-53.69,25.898-38.253,39.689-82.375,41.205-129.631Z" fill="#DCA80E"/>
+          <path d="M1517.221,786.138c21.984.846,34.272-1.688,66.752-1.688,22.806,0,45.613-.845,61.662-.845,36.822,4.41,34.632,3.379,36.485,50.654,1.7,29.694-.455,67.861-3.797,97.496-2.06,18.264-11.022,22.487-29.054,24.04-39.987,3.444-79.831,9.314-119.873,11.163-45.533,2.103-91.225,1.447-136.836.918-24.531-.284-39.818-12.769-47.914-36.187-9.559-27.652-14.639-52.635-16.892-90.927-1.176-50.573-2.665-65.313-5.439-100.79-2.931-37.475-6.198-74.983-7.243-112.534-3.527-126.777-6.653-253.57-8.865-380.375-1.058-60.632,1.495-114.337-.031-174.947-.647-25.685,5.944-51.537,32.299-59.268,20.754-6.088,116.003-7.884,141.264,2.21,14.807,5.917,24.449,29.614,25.419,42.839,3.817,51.99,5.093,80.348,5.578,132.368.976,104.773-2.572,209.584-1.979,314.367.519,91.712,4.146,183.406,6.461,275.106.036,1.407.845,2.795,2.003,6.4Z" fill="#DCA80E"/>
+          <path d="M1724.615,326.534c-.797-82.174-2.392-164.357-5.102-246.493-2.13-64.55,8.54-66.346,70.966-67.112,47.376-.581,92.826,11.044,135.684,31.251,54.847,25.86,100.094,47.747,144.267,88.954,5.581,5.206,35.361,36.298,39.794,42.289,53.187,71.894,88.013,124.963,105.661,213.331,14.79,74.059,14.866,147.939-10.481,220.126-26.387,75.15-72.114,137.863-139.711,185.248-22.646,15.875-45.993,30.846-68.902,46.386-54.261,36.806-114.426,63.057-175.6,87.131-21.439,8.437-44.639,12.989-67.246,18.541-11.701,2.874-19.602-3.13-21.898-13.757-2.184-10.106-3.261-20.6-3.283-30.927-.227-104.495-.139-208.991-.139-313.487,1.452-6.391-3.165-174.326-4.009-261.481ZM1892.463,688.071c-.074,4.22,5.253,6.428,8.451,3.501,49.087-44.94,91.195-75.831,119.926-137.002,26.317-56.032,36.037-112.363,23.316-171.875-6.296-29.454-20.835-50.36-37.028-68.285-18.041-20.468-41.343-41.248-63.687-60.531-14.263-12.31-30.828-23.021-46.399-33.965-2.62-1.841-6.302.053-6.126,3.147,9.506,167.651,4.445,299.487,1.548,465.01Z" fill="#DCA80E"/>
+          <path d="M1302.311,948.775c-5.507-18.892-11.868-38.49-25.102-55.478-24.713-31.722-78.487-63.226-125.689-80.45-39.691-14.483-96.843-27.277-141.906-27.03-61.768-1.207-103.614,0-153.168,4.505-56.156,3.997-106.83,27.06-148.664,47.302-69.827,33.787-99.109,59.322-127.712,108.655-9.179,15.832,8.179,28.382,35.695,29.331,11.245.388,24.406.685,38.346.895,26.26,1.551,94.765.266,247.958-2.331,201.065-3.408,325.412,2.054,367.384-1.354,21.833-.878,36.82-10.451,32.857-24.045Z" fill="#DCA80E"/>
+          <path d="M929.808,479.518c-30.827.179-55.348-12.891-75.468-34.868-4.959-5.417-6.568-7.479-13.503-21.35-12.464-24.929-2.438-21.927,9.361-29.35,12.431-7.82,18.381-12.263,32.321,7.705,12.119,17.359,30.427,26.391,52.222,28.166,13.452,1.096,23.942-2.555,31.98-13.403,4.844-6.537,11.673-11.946,15.227-18.912,4.533-8.884,11.875-10.685,21.984-7.454,17.226,5.505,17.226,12.441,17.226,12.441-.943,27.883-35.064,66.518-63.787,73.249-8.988,2.106-18.365,2.563-27.563,3.775Z" fill="#0E121A"/>
+          <path d="M878.318,325.634c-.265,13.753-12.181,24.739-26.484,24.418-14.349-.323-24.955-11.37-24.93-25.964.026-14.568,11.468-26.55,24.863-26.037,13.225.507,26.8,14.61,26.55,27.583Z" fill="#0E121A"/>
+          <path d="M956.35,300.901c12.767.222,22.959,10.474,23.161,23.296.22,13.923-11.678,25.414-25.625,24.748-12.852-.613-22.753-11.296-22.304-24.064.471-13.4,11.635-24.209,24.767-23.98Z" fill="#0E121A"/>
+        </g>
+      </svg>
+    </a>
+    <div class="nav-links">
+      <a href="#pain">Who We Help</a>
+      <a href="#method">How We Work</a>
+      <a href="#metrics">Proof</a>
+      <a href="#">About</a>
+      <a href="#">FAQ</a>
+      <button class="nav-cta">Book a Diagnostic</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════════════════════
+     HERO
+     ════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero-section">
+  <div class="hero-waves" id="waves-container">
+    <svg id="waves-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="pointer-dot" id="waves-dot"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> Currently accepting 2 clients</div>
+    <h1 class="hero-headline">
+      We fix how your company delivers.<br>
+      <span class="gold">Then we leave.</span>
+    </h1>
+    <p class="hero-sub">
+      Embedded delivery leadership for PE-backed scale-ups. Because if we have to stick around, we haven&rsquo;t done our job.
+    </p>
+    <div class="hero-actions">
+      <button class="btn btn-glow">Book a Diagnostic</button>
+      <button class="btn btn-secondary">Talk to Michael</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     LOGO CLOUD
+     ════════════════════════════════════════════════════════ -->
+<section class="logo-cloud">
+  <div class="logo-cloud-label">Trusted by teams at</div>
+  <div class="logo-track">
+    <img src="assets/logos-gold/Ikea-logo.png" alt="IKEA">
+    <img src="assets/logos-gold/Rolls-Royce-logo.png" alt="Rolls-Royce">
+    <img src="assets/logos-gold/TikTok-logo.png" alt="TikTok">
+    <img src="assets/logos-gold/EY-logo.png" alt="EY">
+    <img src="assets/logos-gold/Montagu-logo.png" alt="Montagu">
+    <img src="assets/logos-gold/Skillsoft-logo.png" alt="Skillsoft">
+    <img src="assets/logos-gold/IAG-logo.png" alt="IAG">
+    <img src="assets/logos-gold/sponge-logo.png" alt="Sponge">
+    <img src="assets/logos-gold/kineo-logo.png" alt="Kineo">
+    <img src="assets/logos-gold/GCP-group-logo.png" alt="GCP Group">
+    <img src="assets/logos-gold/AVT-logo.png" alt="AVT Connect">
+    <img src="assets/logos-gold/attercop-logo.png" alt="Attercop">
+    <img src="assets/logos-gold/Prime-global-logo.png" alt="Prime Global">
+    <img src="assets/logos-gold/Verdantix-logo.png" alt="Verdantix">
+    <!-- Duplicate set for seamless loop -->
+    <img src="assets/logos-gold/Ikea-logo.png" alt="IKEA">
+    <img src="assets/logos-gold/Rolls-Royce-logo.png" alt="Rolls-Royce">
+    <img src="assets/logos-gold/TikTok-logo.png" alt="TikTok">
+    <img src="assets/logos-gold/EY-logo.png" alt="EY">
+    <img src="assets/logos-gold/Montagu-logo.png" alt="Montagu">
+    <img src="assets/logos-gold/Skillsoft-logo.png" alt="Skillsoft">
+    <img src="assets/logos-gold/IAG-logo.png" alt="IAG">
+    <img src="assets/logos-gold/sponge-logo.png" alt="Sponge">
+    <img src="assets/logos-gold/kineo-logo.png" alt="Kineo">
+    <img src="assets/logos-gold/GCP-group-logo.png" alt="GCP Group">
+    <img src="assets/logos-gold/AVT-logo.png" alt="AVT Connect">
+    <img src="assets/logos-gold/attercop-logo.png" alt="Attercop">
+    <img src="assets/logos-gold/Prime-global-logo.png" alt="Prime Global">
+    <img src="assets/logos-gold/Verdantix-logo.png" alt="Verdantix">
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     PAIN POINTS / WHO WE HELP
+     ════════════════════════════════════════════════════════ -->
+<section class="pain" id="pain" style="position:relative;">
+  <div style="position:absolute; inset:0; overflow:hidden; opacity:0.06;">
+    <img src="assets/unsplash/refined/refined-05-geometric-light-floor.jpg" alt="" style="width:100%; height:100%; object-fit:cover;">
+  </div>
+  <div class="container" style="position:relative; z-index:1;">
+    <div class="pain-header reveal">
+      <div class="section-eyebrow">Sound Familiar?</div>
+      <h2 class="section-heading">When to call us</h2>
+      <p class="section-lead">You don&rsquo;t need another tool or workshop. You need someone who&rsquo;s done this before, will own it end to end, and won&rsquo;t still be here in two years.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card reveal">
+        <div class="pain-number">01</div>
+        <div class="pain-title">Projects ship late, over budget, and nobody can tell you why.</div>
+        <div class="pain-desc">You have the team. You have the tools. But delivery keeps slipping and the board is asking questions nobody can answer clearly.</div>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-number">02</div>
+        <div class="pain-title">You&rsquo;re scaling fast and delivery is breaking under the weight.</div>
+        <div class="pain-desc">Post-investment growth has outpaced your delivery capability. What worked at 30 people doesn&rsquo;t work at 120.</div>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-number">03</div>
+        <div class="pain-title">You&rsquo;ve hired a PMO lead and it hasn&rsquo;t changed anything.</div>
+        <div class="pain-desc">They&rsquo;re running standups and producing status reports. But the underlying problems &mdash; accountability, process, velocity &mdash; haven&rsquo;t moved.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     PROOF METRICS
+     ════════════════════════════════════════════════════════ -->
+<section class="metrics" id="metrics" style="overflow:hidden;">
+  <div style="position:absolute; inset:0; opacity:0.07; mix-blend-mode:luminosity;">
+    <img src="assets/unsplash/refined/refined-04-black-marble-amber.jpg" alt="" style="width:100%; height:100%; object-fit:cover;">
+  </div>
+  <div class="container metrics-inner">
+    <div style="text-align:center;" class="reveal">
+      <div class="section-eyebrow">The Proof</div>
+      <h2 class="section-heading">Numbers, not promises</h2>
+      <p class="section-lead" style="margin:0 auto;">Every engagement ends with measurable improvement. Here&rsquo;s what recent clients gained.</p>
+    </div>
+    <div class="metrics-grid reveal">
+      <div class="metric">
+        <div class="metric-value">40%</div>
+        <div class="metric-label">Improved forecasting accuracy</div>
+        <div class="metric-source">Attercop</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">30%</div>
+        <div class="metric-label">Faster delivery cadence</div>
+        <div class="metric-source">Tidewater</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">25%</div>
+        <div class="metric-label">Reduced project overhead</div>
+        <div class="metric-source">Clearpath</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">3x</div>
+        <div class="metric-label">Team velocity increase</div>
+        <div class="metric-source">Ironforge</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     METHODOLOGY
+     ════════════════════════════════════════════════════════ -->
+<section class="method" id="method">
+  <div class="method-shape method-shape-1"></div>
+  <div class="method-shape method-shape-2"></div>
+  <div class="method-shape method-shape-3"></div>
+  <div class="container">
+    <div class="method-header reveal">
+      <div class="section-eyebrow">How We Work</div>
+      <h2 class="section-heading">Arrive. Fix. Prove. Leave.</h2>
+      <p class="section-lead">Three phases and an exit. Published pricing at every stage. The goal isn&rsquo;t to stay &mdash; it&rsquo;s to make ourselves unnecessary.</p>
+    </div>
+    <div class="method-phases reveal">
+      <div class="method-phase">
+        <div class="phase-number">01</div>
+        <div class="phase-name">Diagnostic</div>
+        <div class="phase-price">&pound;5,000 fixed</div>
+        <div class="phase-desc">Two-week deep dive into your delivery operation. We find the real problems &mdash; not the symptoms you&rsquo;ve been treating.</div>
+        <div class="phase-duration">2 weeks</div>
+      </div>
+      <div class="method-phase">
+        <div class="phase-number">02</div>
+        <div class="phase-name">Build</div>
+        <div class="phase-price">&pound;15,000 &ndash; 25,000/mo</div>
+        <div class="phase-desc">Embedded leadership. We design the framework, install the processes, and run delivery until your team can own it.</div>
+        <div class="phase-duration">3&ndash;6 months</div>
+      </div>
+      <div class="method-phase">
+        <div class="phase-number">03</div>
+        <div class="phase-name">Safety Net</div>
+        <div class="phase-price">&pound;5,000/mo</div>
+        <div class="phase-desc">Step back, stay close. Advisory support while your team proves they can sustain the new standard independently.</div>
+        <div class="phase-duration">1&ndash;3 months</div>
+      </div>
+      <div class="method-phase">
+        <div class="phase-number">&rarr;</div>
+        <div class="phase-name">Exit</div>
+        <div class="phase-price">&pound;0</div>
+        <div class="phase-desc">We leave. You keep everything &mdash; the frameworks, the processes, the capability. If you need us permanently, we haven&rsquo;t done our job.</div>
+        <div class="phase-duration">Permanent</div>
+      </div>
+    </div>
+    <div class="method-progress reveal">
+      <div class="method-progress-fill"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     TESTIMONIAL
+     ════════════════════════════════════════════════════════ -->
+<section class="testimonial">
+  <div class="testimonial-bg">
+    <img src="assets/unsplash/refined/refined-01-warm-sconce.jpg" alt="">
+  </div>
+  <div class="testimonial-overlay"></div>
+  <div class="testimonial-content reveal">
+    <div class="testimonial-mark">&ldquo;</div>
+    <div class="testimonial-text">If you need us permanently, we haven&rsquo;t done our job. That&rsquo;s not a tagline &mdash; it&rsquo;s how we measure success.</div>
+    <div class="testimonial-attr"><strong>Michael Gold</strong> &mdash; Founder, Gold Project Management</div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     CTA BANNER
+     ════════════════════════════════════════════════════════ -->
+<section class="cta-banner" style="position:relative; overflow:hidden;">
+  <div style="position:absolute; inset:-10%; animation: kenBurns 40s ease-in-out infinite alternate;">
+    <img src="assets/unsplash/refined/refined-03-gold-ribbed-lines.jpg" alt="" style="width:100%; height:100%; object-fit:cover; opacity:0.08;">
+  </div>
+  <div class="container reveal" style="position:relative; z-index:1;">
+    <div class="section-eyebrow">Ready?</div>
+    <h2 class="cta-headline">
+      Stop managing projects.<br>
+      <span class="gold">Start delivering them.</span>
+    </h2>
+    <p class="cta-sub">The diagnostic takes two weeks and costs &pound;5,000. You&rsquo;ll know exactly what&rsquo;s broken and what to do about it.</p>
+    <div class="cta-actions">
+      <button class="btn btn-glow">Book a Diagnostic</button>
+      <button class="btn btn-secondary">Talk to Michael</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     FOOTER
+     ════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2225.951 977.176">
+          <g>
+            <path d="M378.497,771.088c3.323-.831,3.801-1.971,4.119-7.755,1.233-22.425,1.098-25.462,1.366-47.493,1.017-83.691,1.414-139.391,2.605-223.079.177-12.461-8.711-12.061-15.515-12.861-9.573-1.126-8.105-1.523-22.535-3.379-22.037-2.835-39.418-8.428-39.1-58.085.159-24.706-.304-54.789,2.311-79.451,1.812-17.087,14.115-26.353,31.469-29.737,33.476-6.527,56.393-6.527,115.691-6.527,27.03,0,55.383.209,75.471,4.363,6.776,1.401,15.222,10.411,15.618,18.587,5.837,124.183,10.435,255.298.664,379.581-4.397,55.934-4.925,112.17-7.359,168.263-.259,5.978-1.351,11.943-2.361,17.863-7.276,42.643-38.043,72.337-81.42,77.122-42.791,4.72-84.855,2.443-126.457-11.206-47-15.42-92.509-32.766-132.226-63.365-63.162-48.662-113.825-108.069-147.252-179.965C9.195,618.481-8.372,517.233,3.724,412.109c12.381-107.594,57.116-201.724,130.761-280.018,51.74-55.006,119.061-79.336,193.074-102.872,33.367-10.611,51.387-8.359,82.922-15.116,14.061-3.013,36.496-.568,50.982.407,15.689,1.056,23.382,11.652,24.027,26.064.714,15.939-.359,32.016-1.546,47.966-1.299,17.462-4.314,34.808-5.332,52.277-1.579,27.106-12.643,50.795-39.933,54.255-84.935,10.77-149.598,17.32-202.017,82.571-17.728,22.068-36.745,57.082-43.503,84.112-12.391,49.564-5.48,130.02,6.337,179.428,17.537,73.321,42.112,130.146,94.604,185.829,22.819,24.206,45.438,35.101,76.222,42.985.44.113,6.674,1.467,8.176,1.092Z" fill="#DCA80E"/>
+            <path d="M935.142,748.282c-77.314-3.888-149.672-24.072-214.246-69.825-49.583-35.131-77.456-87.42-98.662-141.894-49.876-128.12-29.415-253.795,23.209-375.893,19.717-45.747,56.137-77.547,96.018-104.926C804.444,12.507,874.855-4.023,949.374.814c41.422,2.689,82.082,14.156,118.21,36.554,46.91,29.083,91.303,60.664,126.931,105.337,51.97,65.162,73.155,139.297,67.375,231.666-7.735,105.85-27.014,173.354-78.837,247.773-47.774,68.604-78.837,99.109-204.688,121.991-13.967,2.949-28.553,2.821-43.224,4.148ZM1084.271,370.924c0-4.612.591-9.318-.094-13.82-5.144-33.818-8.469-91.01-54.429-129.429-55.968-46.785-100.956-59.104-186.559-21.266-30.494,13.479-64.259,46.785-74.222,77.172-25.943,79.132-17.625,150.589,34.837,214.17,35.32,42.805,94.463,72.431,152.403,56.494,34.193-9.405,66.678-23.884,86.858-53.69,25.898-38.253,39.689-82.375,41.205-129.631Z" fill="#DCA80E"/>
+            <path d="M1517.221,786.138c21.984.846,34.272-1.688,66.752-1.688,22.806,0,45.613-.845,61.662-.845,36.822,4.41,34.632,3.379,36.485,50.654,1.7,29.694-.455,67.861-3.797,97.496-2.06,18.264-11.022,22.487-29.054,24.04-39.987,3.444-79.831,9.314-119.873,11.163-45.533,2.103-91.225,1.447-136.836.918-24.531-.284-39.818-12.769-47.914-36.187-9.559-27.652-14.639-52.635-16.892-90.927-1.176-50.573-2.665-65.313-5.439-100.79-2.931-37.475-6.198-74.983-7.243-112.534-3.527-126.777-6.653-253.57-8.865-380.375-1.058-60.632,1.495-114.337-.031-174.947-.647-25.685,5.944-51.537,32.299-59.268,20.754-6.088,116.003-7.884,141.264,2.21,14.807,5.917,24.449,29.614,25.419,42.839,3.817,51.99,5.093,80.348,5.578,132.368.976,104.773-2.572,209.584-1.979,314.367.519,91.712,4.146,183.406,6.461,275.106.036,1.407.845,2.795,2.003,6.4Z" fill="#DCA80E"/>
+            <path d="M1724.615,326.534c-.797-82.174-2.392-164.357-5.102-246.493-2.13-64.55,8.54-66.346,70.966-67.112,47.376-.581,92.826,11.044,135.684,31.251,54.847,25.86,100.094,47.747,144.267,88.954,5.581,5.206,35.361,36.298,39.794,42.289,53.187,71.894,88.013,124.963,105.661,213.331,14.79,74.059,14.866,147.939-10.481,220.126-26.387,75.15-72.114,137.863-139.711,185.248-22.646,15.875-45.993,30.846-68.902,46.386-54.261,36.806-114.426,63.057-175.6,87.131-21.439,8.437-44.639,12.989-67.246,18.541-11.701,2.874-19.602-3.13-21.898-13.757-2.184-10.106-3.261-20.6-3.283-30.927-.227-104.495-.139-208.991-.139-313.487,1.452-6.391-3.165-174.326-4.009-261.481ZM1892.463,688.071c-.074,4.22,5.253,6.428,8.451,3.501,49.087-44.94,91.195-75.831,119.926-137.002,26.317-56.032,36.037-112.363,23.316-171.875-6.296-29.454-20.835-50.36-37.028-68.285-18.041-20.468-41.343-41.248-63.687-60.531-14.263-12.31-30.828-23.021-46.399-33.965-2.62-1.841-6.302.053-6.126,3.147,9.506,167.651,4.445,299.487,1.548,465.01Z" fill="#DCA80E"/>
+            <path d="M1302.311,948.775c-5.507-18.892-11.868-38.49-25.102-55.478-24.713-31.722-78.487-63.226-125.689-80.45-39.691-14.483-96.843-27.277-141.906-27.03-61.768-1.207-103.614,0-153.168,4.505-56.156,3.997-106.83,27.06-148.664,47.302-69.827,33.787-99.109,59.322-127.712,108.655-9.179,15.832,8.179,28.382,35.695,29.331,11.245.388,24.406.685,38.346.895,26.26,1.551,94.765.266,247.958-2.331,201.065-3.408,325.412,2.054,367.384-1.354,21.833-.878,36.82-10.451,32.857-24.045Z" fill="#DCA80E"/>
+            <path d="M929.808,479.518c-30.827.179-55.348-12.891-75.468-34.868-4.959-5.417-6.568-7.479-13.503-21.35-12.464-24.929-2.438-21.927,9.361-29.35,12.431-7.82,18.381-12.263,32.321,7.705,12.119,17.359,30.427,26.391,52.222,28.166,13.452,1.096,23.942-2.555,31.98-13.403,4.844-6.537,11.673-11.946,15.227-18.912,4.533-8.884,11.875-10.685,21.984-7.454,17.226,5.505,17.226,12.441,17.226,12.441-.943,27.883-35.064,66.518-63.787,73.249-8.988,2.106-18.365,2.563-27.563,3.775Z" fill="#0E121A"/>
+            <path d="M878.318,325.634c-.265,13.753-12.181,24.739-26.484,24.418-14.349-.323-24.955-11.37-24.93-25.964.026-14.568,11.468-26.55,24.863-26.037,13.225.507,26.8,14.61,26.55,27.583Z" fill="#0E121A"/>
+            <path d="M956.35,300.901c12.767.222,22.959,10.474,23.161,23.296.22,13.923-11.678,25.414-25.625,24.748-12.852-.613-22.753-11.296-22.304-24.064.471-13.4,11.635-24.209,24.767-23.98Z" fill="#0E121A"/>
+          </g>
+        </svg>
+        <p class="footer-desc">Fractional delivery leadership for PE-backed scale-ups. We fix how your company delivers, then we leave.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <a href="#">About</a>
+        <a href="#">Who We Help</a>
+        <a href="#">Proof</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Work With Us</div>
+        <a href="#">Book a Diagnostic</a>
+        <a href="#">Contact</a>
+        <a href="#">LinkedIn</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Legal</div>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; 2026 Gold Project Management Ltd. All rights reserved.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════════════════════════════════
+     SCROLL REVEAL SCRIPT
+     ════════════════════════════════════════════════════════ -->
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+<!-- ════════════════════════════════════════════════════════
+     WAVE BACKGROUND (vanilla port of xubohuah/wave-background)
+     ════════════════════════════════════════════════════════ -->
+<script>
+(function() {
+  // ── Simplex 2D Noise (compact implementation) ──
+  const F2 = 0.5 * (Math.sqrt(3) - 1);
+  const G2 = (3 - Math.sqrt(3)) / 6;
+  const grad3 = [[1,1],[-1,1],[1,-1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];
+
+  function createNoise2D() {
+    const perm = new Uint8Array(512);
+    const p = new Uint8Array(256);
+    for (let i = 0; i < 256; i++) p[i] = i;
+    for (let i = 255; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [p[i], p[j]] = [p[j], p[i]];
+    }
+    for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
+
+    return function noise2D(x, y) {
+      const s = (x + y) * F2;
+      const i = Math.floor(x + s);
+      const j = Math.floor(y + s);
+      const t = (i + j) * G2;
+      const X0 = i - t, Y0 = j - t;
+      const x0 = x - X0, y0 = y - Y0;
+      const i1 = x0 > y0 ? 1 : 0;
+      const j1 = x0 > y0 ? 0 : 1;
+      const x1 = x0 - i1 + G2, y1 = y0 - j1 + G2;
+      const x2 = x0 - 1 + 2 * G2, y2 = y0 - 1 + 2 * G2;
+      const ii = i & 255, jj = j & 255;
+
+      function dot(gi, dx, dy) {
+        const g = grad3[gi % 8];
+        return g[0] * dx + g[1] * dy;
+      }
+
+      let n0 = 0, n1 = 0, n2 = 0;
+      let t0 = 0.5 - x0 * x0 - y0 * y0;
+      if (t0 > 0) { t0 *= t0; n0 = t0 * t0 * dot(perm[ii + perm[jj]], x0, y0); }
+      let t1 = 0.5 - x1 * x1 - y1 * y1;
+      if (t1 > 0) { t1 *= t1; n1 = t1 * t1 * dot(perm[ii + i1 + perm[jj + j1]], x1, y1); }
+      let t2 = 0.5 - x2 * x2 - y2 * y2;
+      if (t2 > 0) { t2 *= t2; n2 = t2 * t2 * dot(perm[ii + 1 + perm[jj + 1]], x2, y2); }
+
+      return 70 * (n0 + n1 + n2);
+    };
+  }
+
+  // ── Wave Background ──
+  const container = document.getElementById('waves-container');
+  const svg = document.getElementById('waves-svg');
+  const dot = document.getElementById('waves-dot');
+  if (!container || !svg || !dot) return;
+
+  const noise = createNoise2D();
+  const mouse = { x: -10, y: 0, lx: 0, ly: 0, sx: 0, sy: 0, v: 0, vs: 0, a: 0, set: false };
+  let paths = [];
+  let lines = [];
+  let bounding = null;
+  let raf = null;
+
+  // Gold gradient colors for stroke — darker at edges, brighter in middle
+  const STROKE_COLOR = 'rgba(220,168,14,0.12)';
+
+  function setSize() {
+    bounding = container.getBoundingClientRect();
+    svg.style.width = bounding.width + 'px';
+    svg.style.height = bounding.height + 'px';
+    svg.setAttribute('viewBox', `0 0 ${bounding.width} ${bounding.height}`);
+  }
+
+  function setLines() {
+    if (!bounding) return;
+    const { width, height } = bounding;
+    lines = [];
+    paths.forEach(p => p.remove());
+    paths = [];
+
+    const xGap = 10;
+    const yGap = 10;
+    const oWidth = width + 200;
+    const oHeight = height + 30;
+    const totalLines = Math.ceil(oWidth / xGap);
+    const totalPoints = Math.ceil(oHeight / yGap);
+    const xStart = (width - xGap * totalLines) / 2;
+    const yStart = (height - yGap * totalPoints) / 2;
+
+    for (let i = 0; i < totalLines; i++) {
+      const points = [];
+      for (let j = 0; j < totalPoints; j++) {
+        points.push({
+          x: xStart + xGap * i,
+          y: yStart + yGap * j,
+          wave: { x: 0, y: 0 },
+          cursor: { x: 0, y: 0, vx: 0, vy: 0 }
+        });
+      }
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('fill', 'none');
+      // Gold gradient: lines near center are brighter
+      const centerDist = Math.abs(i - totalLines / 2) / (totalLines / 2);
+      const alpha = 0.10 + centerDist * 0.45;
+      path.setAttribute('stroke', `rgba(246,186,8,${alpha.toFixed(3)})`);
+      path.setAttribute('stroke-width', '1');
+      svg.appendChild(path);
+      paths.push(path);
+      lines.push(points);
+    }
+  }
+
+  function updateMousePosition(x, y) {
+    if (!bounding) return;
+    mouse.x = x - bounding.left;
+    mouse.y = y - bounding.top + window.scrollY;
+    if (!mouse.set) {
+      mouse.sx = mouse.x; mouse.sy = mouse.y;
+      mouse.lx = mouse.x; mouse.ly = mouse.y;
+      mouse.set = true;
+    }
+    container.style.setProperty('--wx', mouse.sx + 'px');
+    container.style.setProperty('--wy', mouse.sy + 'px');
+  }
+
+  window.addEventListener('resize', () => { setSize(); setLines(); });
+  window.addEventListener('mousemove', (e) => updateMousePosition(e.pageX, e.pageY));
+  container.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    updateMousePosition(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: false });
+
+  function movePoints(time) {
+    lines.forEach((points) => {
+      points.forEach((p) => {
+        const move = noise(
+          (p.x + time * 0.008) * 0.003,
+          (p.y + time * 0.003) * 0.002
+        ) * 8;
+
+        p.wave.x = Math.cos(move) * 12;
+        p.wave.y = Math.sin(move) * 6;
+
+        const dx = p.x - mouse.sx;
+        const dy = p.y - mouse.sy;
+        const d = Math.hypot(dx, dy);
+        const l = Math.max(175, mouse.vs);
+
+        if (d < l) {
+          const s = 1 - d / l;
+          const f = Math.cos(d * 0.001) * s;
+          p.cursor.vx += Math.cos(mouse.a) * f * l * mouse.vs * 0.00035;
+          p.cursor.vy += Math.sin(mouse.a) * f * l * mouse.vs * 0.00035;
+        }
+
+        p.cursor.vx += (0 - p.cursor.x) * 0.01;
+        p.cursor.vy += (0 - p.cursor.y) * 0.01;
+        p.cursor.vx *= 0.95;
+        p.cursor.vy *= 0.95;
+        p.cursor.x += p.cursor.vx;
+        p.cursor.y += p.cursor.vy;
+        p.cursor.x = Math.min(50, Math.max(-50, p.cursor.x));
+        p.cursor.y = Math.min(50, Math.max(-50, p.cursor.y));
+      });
+    });
+  }
+
+  function moved(point, withCursor) {
+    if (withCursor === undefined) withCursor = true;
+    return {
+      x: point.x + point.wave.x + (withCursor ? point.cursor.x : 0),
+      y: point.y + point.wave.y + (withCursor ? point.cursor.y : 0)
+    };
+  }
+
+  function drawLines() {
+    lines.forEach((points, li) => {
+      if (points.length < 2 || !paths[li]) return;
+      const first = moved(points[0], false);
+      let d = `M ${first.x} ${first.y}`;
+      for (let i = 1; i < points.length; i++) {
+        const c = moved(points[i]);
+        d += `L ${c.x} ${c.y}`;
+      }
+      paths[li].setAttribute('d', d);
+    });
+  }
+
+  function tick(time) {
+    mouse.sx += (mouse.x - mouse.sx) * 0.1;
+    mouse.sy += (mouse.y - mouse.sy) * 0.1;
+    const dx = mouse.x - mouse.lx;
+    const dy = mouse.y - mouse.ly;
+    mouse.v = Math.hypot(dx, dy);
+    mouse.vs += (mouse.v - mouse.vs) * 0.1;
+    mouse.vs = Math.min(100, mouse.vs);
+    mouse.lx = mouse.x;
+    mouse.ly = mouse.y;
+    mouse.a = Math.atan2(dy, dx);
+
+    container.style.setProperty('--wx', mouse.sx + 'px');
+    container.style.setProperty('--wy', mouse.sy + 'px');
+
+    movePoints(time);
+    drawLines();
+    raf = requestAnimationFrame(tick);
+  }
+
+  setSize();
+  setLines();
+  raf = requestAnimationFrame(tick);
+})();
+</script>
+
+</body>
+</html>
